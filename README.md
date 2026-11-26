@@ -6,9 +6,10 @@ Sistema web para gestionar monitorías académicas, convocatorias, postulaciones
 
 1. Instala XAMPP con Apache, MySQL y PHP, además de Composer.
 2. Ejecuta `composer install` desde la carpeta del proyecto para instalar las dependencias.
-3. Configura `DB_HOST`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` en el entorno que usa Apache/PHP.
-4. Crea la base de datos y sus tablas; este repositorio no incluye un esquema SQL ni datos de la base.
-5. Inicia Apache y MySQL, y abre `http://localhost/monitorias/php/login.php`.
+3. Inicia MySQL y crea una base de datos llamada `monitorias_udem` con cotejamiento `utf8mb4_general_ci` (por ejemplo, desde phpMyAdmin).
+4. Selecciona `monitorias_udem` en phpMyAdmin y usa **Importar** para cargar [`db/monitorias_udem.sql`](db/monitorias_udem.sql). El archivo crea las tablas e incluye datos ficticios para probar el proyecto; no crea ni selecciona la base de datos por sí mismo.
+5. Configura `DB_HOST`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` en el entorno de Apache/PHP para conectar con esa base. Usa `DB_NAME=monitorias_udem` y un usuario de MySQL con permisos sobre ella. `.env.example` muestra los nombres de las variables, pero el proyecto no carga archivos `.env` automáticamente.
+6. Inicia Apache y abre `http://localhost/monitorias_publicacion_limpia/php/login.php` si conservaste ese nombre de carpeta en `htdocs`; ajusta la URL si la carpeta tiene otro nombre.
 
 `vendor/` no se versiona. Los informes y archivos subidos por usuarios tampoco deben publicarse en el repositorio. El video de fondo incluido para la ejecución web está comprimido en `videos/videofondo-web.mp4`; el archivo fuente grande se conserva localmente y no se publica.
 
