@@ -1,0 +1,188 @@
+/* Contenedor principal del selector */
+.glass-radio-group {
+  --bg: rgba(255, 255, 255, 0.06);
+  --text: #e5e5e5;
+
+  display: flex;
+  position: relative;
+  background: var(--bg);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 1px 1px 4px rgba(255, 255, 255, 0.2),
+    inset -1px -1px 6px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  width: fit-content;
+  transform: translate(700px, 10px);
+}
+
+/* Ocultamos los radios */
+.glass-radio-group input {
+  display: none;
+}
+
+/* Estilos base de las etiquetas */
+.glass-radio-group label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  font-size: 14px;
+  padding: 0.8rem 1.6rem;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text);
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease-in-out;
+}
+
+.glass-radio-group label:hover {
+  color: white;
+}
+
+.glass-radio-group input:checked + label {
+  color: #fff;
+}
+
+/* Indicador móvil */
+.glass-glider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(100% / 3);
+  border-radius: 1rem;
+  z-index: 1;
+  transition:
+    transform 0.5s cubic-bezier(0.37, 1.95, 0.66, 0.56),
+    background 0.4s ease-in-out,
+    box-shadow 0.4s ease-in-out;
+}
+
+/* Fondo 1 → Imagen */
+#fondo1:checked ~ .glass-glider {
+  transform: translateX(0%);
+  background: linear-gradient(135deg, #11111155, #3b3b3b);
+  box-shadow:
+    0 0 18px rgba(216, 180, 254, 0.5),
+    0 0 10px rgba(255, 255, 255, 0.4) inset;
+}
+
+/* Fondo 2 → Video */
+#fondo2:checked ~ .glass-glider {
+  transform: translateX(100%);
+  background: linear-gradient(135deg, #C8102E, #ba6c6c);
+  box-shadow:
+    0 0 18px rgba(96, 165, 250, 0.5),
+    0 0 10px rgba(255, 255, 255, 0.4) inset;
+}
+
+/* Fondo 3 → En vivo */
+#fondo3:checked ~ .glass-glider {
+  transform: translateX(200%);
+  background: linear-gradient(135deg, #34d39955, #10b981);
+  box-shadow:
+    0 0 18px rgba(52, 211, 153, 0.5),
+    0 0 10px rgba(255, 255, 255, 0.4) inset;
+}
+
+/* === Fondos dinámicos === */
+#background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+
+#bg-image,
+#bg-video{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+#bg-live {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  transform: scale(1.3);
+}
+
+/* Solo mostrar el activo */
+#bg-image.active,
+#bg-video.active,
+#bg-live.active {
+  display: block;
+}
+
+/* Asegura que tu contenido siga visible */
+main {
+  z-index: 10;
+  color: white;
+  padding: 30px;
+}
+
+.main.sos{
+  padding: 30px;
+}
+
+@media (max-width: 991px) {
+  .glass-radio-group {
+    transform: translate(0, 10px);
+    margin: 0 auto;
+    width: fit-content;
+  }
+
+  .glass-radio-group label {
+    min-width: 70px;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .glass-radio-group {
+    transform: translate(0, 5px);
+    width: 90%;
+    max-width: 320px;
+  }
+
+  .glass-radio-group label {
+    min-width: 60px;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .glass-glider {
+    transition:
+      transform 0.4s cubic-bezier(0.37, 1.95, 0.66, 0.56),
+      background 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out;
+  }
+}
+
+@media (max-width: 576px) {
+  .glass-radio-group {
+    transform: none;
+    width: 95%;
+    max-width: 280px;
+    margin: 0.5rem auto;
+  }
+
+  .glass-radio-group label {
+    min-width: 50px;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2px;
+  }
+}

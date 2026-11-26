@@ -1,0 +1,1104 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Rubik", sans-serif;
+}
+
+body {
+  background-color: #f7f7f7;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(90deg, #C8102E, #ffffff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.logo {
+  width: 130px;
+  height: auto;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+/* ===== CONTENEDOR GENERAL ===== */
+.contenedor {
+  width: 90%;
+  margin: -1rem auto;
+  display: flex;
+  flex-direction: column;
+  animation: aparecer 0.6s ease forwards;
+}
+
+/* ===== INFO CONVOCATORIA ===== */
+.info-convocatoria {
+  width: 85%;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+  position: relative;
+
+  /* Glassmorphism avanzado */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  /* Sombras para profundidad */
+  box-shadow: 
+    0 8px 32px rgba(0,0,0,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 4px 16px rgba(0,0,0,0.08);
+
+  animation: fadeIn 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.info-convocatoria:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 12px 36px rgba(0,0,0,0.20),
+    inset 0 0 0 1px rgba(255,255,255,0.12),
+    0 6px 20px rgba(0,0,0,0.12);
+}
+
+.info-convocatoria h2 {
+  color: #C8102E;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.info-convocatoria p {
+  margin: 0.3rem 0;
+  color: #ffffff;
+}
+
+
+/* ===== FORMULARIO ===== */
+.formulario {
+  width: 60%;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+
+  /* Glassmorphism avanzado */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 4px 16px rgba(0,0,0,0.08);
+
+  animation: fadeIn 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.formulario:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 36px rgba(0,0,0,0.20),
+    inset 0 0 0 1px rgba(255,255,255,0.12),
+    0 6px 20px rgba(0,0,0,0.12);
+}
+
+.formulario h3 {
+  color: #C8102E;
+  margin-bottom: 1rem;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+label {
+  font-weight: bold;
+  color: #C8102E;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+  padding: 0.6rem;
+  border: 1px solid rgba(200,16,46,0.25);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+}
+
+input:focus {
+  border-color: #009639;
+  box-shadow: 0 0 6px rgba(0, 150, 57, 0.3);
+  outline: none;
+  background: rgba(255,255,255,0.25);
+}
+
+button[type="submit"] {
+  background: rgba(200,16,46,0.85);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 0.8rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  backdrop-filter: blur(6px);
+}
+
+button[type="submit"]:hover {
+  background: rgba(161,14,38,0.85);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+
+/* ===== ESTADO APLICACIÓN ===== */
+.estado-aplicacion {
+  width: 85%;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+
+  /* Glassmorphism avanzado */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-left: 6px solid #C8102E;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 4px 16px rgba(0,0,0,0.08);
+
+  animation: fadeIn 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.estado-aplicacion:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 36px rgba(0,0,0,0.20),
+    inset 0 0 0 1px rgba(255,255,255,0.12),
+    0 6px 20px rgba(0,0,0,0.12);
+}
+
+.estado-aplicacion h3 {
+  color: #C8102E;
+  margin-bottom: 1rem;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+/* ===== ESTADO-CARD ===== */
+.estado-card {
+  padding: 1rem;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  border-left: 6px solid #C8102E;
+
+  /* Sombra y profundidad */
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.08),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.estado-card:hover {
+  transform: scale(1.02);
+  box-shadow:
+    0 8px 28px rgba(0,0,0,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.20);
+}
+
+.estado-card.pendiente {
+  border-left: 6px solid #e6a700;
+}
+
+.estado-card p {
+  margin: 0.4rem 0;
+  color: #111;
+}
+
+
+.opciones-cv {
+  width: 85%;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+
+  /* Glassmorphism avanzado */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-left: 6px solid #C8102E;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 4px 16px rgba(0,0,0,0.08);
+
+  animation: fadeIn 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.opciones-cv:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 36px rgba(0,0,0,0.20),
+    inset 0 0 0 1px rgba(255,255,255,0.12),
+    0 6px 20px rgba(0,0,0,0.12);
+}
+
+.opciones-cv h2 {
+  color: #C8102E;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+/* ===== BOTONES OPCIONES ===== */
+.botones-opciones {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.btn-opcion {
+  background: linear-gradient(90deg, #C8102E, #E03E4E);
+  color: white;
+  font-weight: 700;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease, transform 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  backdrop-filter: blur(6px);
+}
+
+.btn-opcion:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, #A50E25, #C8102E);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* ===== FORMULARIO IA ===== */
+.form-ia {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.25) 0%,
+    rgba(255,255,255,0.10) 100%
+  );
+  border-radius: 25px;
+  padding: 1.8rem;
+  width: 90%;
+  max-width: 700px;
+  margin: 2rem auto;
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 4px 16px rgba(0,0,0,0.08);
+  animation: aparecer 0.6s ease forwards;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cv-generado {
+  background: rgba(255,255,255,0.15);
+  border-left: 5px solid #009639;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 15px;
+  white-space: pre-wrap;
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.12),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+#ia-cv {
+  width: 60%;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.25) 0%,
+    rgba(255,255,255,0.10) 100%
+  );
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 4px 16px rgba(0,0,0,0.08);
+  animation: fadeIn 0.6s ease forwards;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#ia-cv h2 {
+  color: #C8102E;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+#ia-cv label {
+  display: block;
+  font-weight: 600;
+  color: #C8102E;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+#ia-cv input,
+#ia-cv textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 15px;
+  border: 1.5px solid rgba(200,16,46,0.25);
+  font-size: 1rem;
+  transition: all 0.25s ease;
+  resize: none;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  color: #000000;
+}
+
+#ia-cv input:focus,
+#ia-cv textarea:focus {
+  outline: none;
+  border-color: #C8102E;
+  box-shadow: 0 0 8px rgba(200,16,46,0.3);
+  background: rgba(255,255,255,0.25);
+}
+
+/* === BOTÓN DE GENERAR === */
+#ia-cv .btn-ia {
+  display: inline-block;
+  background: linear-gradient(90deg, #C8102E, #E03E4E);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.9rem 1.8rem;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1.3rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+#ia-cv .btn-ia:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(90deg, #A50E25, #C8102E);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* === RESULTADO DE LA IA === */
+#resultado-ia {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.cv-generado pre {
+  white-space: pre-wrap;        
+  word-wrap: break-word;        
+  overflow-x: auto;             
+  max-height: 400px;           
+  padding: 1rem;
+  border-radius: 8px;
+  background: #fdfdfd;
+  border: 1px solid #e0e0e0;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  color: #222;
+}
+
+.cv-editable {
+  width: 100%;
+  height: 400px;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  padding: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  resize: vertical;
+  background: #fff;
+  color: #222;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.cv-editable:focus {
+  border-color: #C8102E;
+  box-shadow: 0 0 5px rgba(200, 16, 46, 0.3);
+  outline: none;
+}
+
+.botones-cv {
+  text-align: right;
+  margin-top: 1rem;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #4CAF50;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  font-size: 0.95rem;
+  z-index: 9999;
+  opacity: 0;
+  transform: translateX(120%);
+  transition: all 0.5s ease;
+}
+
+/* === OVERLAY DE CARGA IA === */
+.ia-loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9));
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(8px);
+}
+
+/* Se activa con JS */
+.ia-loading-overlay.mostrar {
+  display: flex;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Contenedor principal */
+.ia-loading-content {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 3rem 4rem;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  animation: scaleIn 0.4s ease forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tamaño del Lottie */
+.ia-loading-content {
+  width: 280px;
+  height: 260px;
+}
+
+/* Texto debajo del loader */
+.ia-loading-content p {
+  margin-top: 1.5rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* === ANIMACIONES === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+#btn-arriba {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #C8102E;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+#btn-arriba:hover {
+  background: #555;
+}
+
+#btn-arriba.mostrar {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* === SECCIÓN OCULTA === */
+.seccion-oculta {
+  display: none !important;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.seccion-visible {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* === OVERLAY DE SUBIDA (GLASSMORPHISM ELEGANTE) === */
+.upload-loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: none; /* Oculto por defecto */
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Cuando se activa desde JS */
+.upload-loading-overlay.mostrar {
+  display: flex;
+}
+
+/* Contenedor del contenido interno */
+.upload-loading-content {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 22px;
+  padding: 2.5rem 3rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.9);
+  opacity: 0;
+  animation: scaleIn 0.4s ease forwards;
+}
+
+/* Texto debajo de la animación */
+.upload-loading-content p {
+  margin-top: 1.2rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+/* === Animaciones === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* === MODAL DE CONFIRMACIÓN === */
+.confirm-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.confirm-modal.mostrar {
+  display: flex;
+}
+
+.confirm-content {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 2rem 3rem;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  animation: scaleIn 0.3s ease forwards;
+}
+
+.confirm-content h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.confirm-content p {
+  font-size: 1rem;
+  color: #ddd;
+  margin-bottom: 1.5rem;
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+.btn-confirm {
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-confirm.subir {
+  background: linear-gradient(135deg, #00c853, #64dd17);
+  color: #fff;
+}
+
+.btn-confirm.subir:hover {
+  background: linear-gradient(135deg, #00e676, #76ff03);
+  transform: scale(1.05);
+}
+
+.btn-confirm.editar {
+  background: linear-gradient(135deg, #c8102e, #ff5252);
+  color: #fff;
+}
+
+.btn-confirm.editar:hover {
+  background: linear-gradient(135deg, #ff1744, #ff5252);
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .contenedor {
+    width: 95%;
+  }
+
+  .formulario,
+  .info-convocatoria,
+  .estado-aplicacion {
+    padding: 1rem;
+  }
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE 991px ===== */
+@media (max-width: 991px) {
+  body {
+    padding-top: 100px;
+  }
+
+  /* Header */
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+  }
+
+  .header h1 {
+    order: 1;
+    font-size: 1.4rem;
+    text-align: left;
+  }
+
+  .header .logo {
+    order: 2;
+    width: 90px;
+  }
+
+  /* Contenedor general */
+  .contenedor {
+    width: 95%;
+    margin: 0 auto;
+  }
+
+  /* Info convocatoria */
+  .info-convocatoria {
+    width: 90%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .info-convocatoria h2 {
+    font-size: 1.3rem;
+  }
+
+  .info-convocatoria p {
+    font-size: 0.95rem;
+  }
+
+  /* Formulario */
+  .formulario {
+    width: 75%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .formulario h3 {
+    font-size: 1.2rem;
+  }
+
+  form {
+    gap: 0.8rem;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="file"] {
+    padding: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  button[type="submit"] {
+    padding: 0.7rem;
+    font-size: 0.95rem;
+  }
+
+  /* Estado aplicación */
+  .estado-aplicacion {
+    width: 90%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .estado-aplicacion h3 {
+    font-size: 1.2rem;
+  }
+
+  .estado-card {
+    padding: 0.9rem;
+    border-radius: 16px;
+  }
+
+  .estado-card p {
+    font-size: 0.95rem;
+  }
+
+  /* Opciones CV */
+  .opciones-cv {
+    width: 90%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .opciones-cv h2 {
+    font-size: 1.3rem;
+  }
+
+  .botones-opciones {
+    gap: 1rem;
+  }
+
+  .btn-opcion {
+    padding: 0.9rem 1.8rem;
+    font-size: 0.95rem;
+  }
+
+  /* Formulario IA */
+  .form-ia {
+    width: 85%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  #ia-cv {
+    width: 75%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  #ia-cv h2 {
+    font-size: 1.4rem;
+  }
+
+  #ia-cv label {
+    font-size: 0.95rem;
+  }
+
+  #ia-cv input,
+  #ia-cv textarea {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  #ia-cv .btn-ia {
+    padding: 0.8rem 1.6rem;
+    font-size: 0.95rem;
+  }
+
+  /* CV generado */
+  .cv-generado pre {
+    font-size: 0.9rem;
+    padding: 0.9rem;
+    max-height: 350px;
+  }
+
+  .cv-editable {
+    height: 350px;
+    font-size: 0.9rem;
+    padding: 0.9rem;
+  }
+
+  /* Loading overlays */
+  .ia-loading-content,
+  .upload-loading-content {
+    padding: 2rem 2.5rem;
+    width: 240px;
+    height: 220px;
+  }
+
+  .ia-loading-content p,
+  .upload-loading-content p {
+    font-size: 1.1rem;
+  }
+
+  /* Modal confirmación */
+  .confirm-content {
+    padding: 1.5rem 2.5rem;
+    border-radius: 18px;
+  }
+
+  .confirm-content h3 {
+    font-size: 1.3rem;
+  }
+
+  .confirm-content p {
+    font-size: 0.95rem;
+  }
+
+  .btn-confirm {
+    padding: 0.6rem 1.3rem;
+    font-size: 0.95rem;
+  }
+
+  /* Toast */
+  .toast {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  /* Botón arriba */
+  #btn-arriba {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* ===== RESPONSIVE 768px ===== */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem;
+  }
+
+  .header h1 {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .header .logo {
+    width: 80px;
+  }
+
+  .contenedor {
+    width: 95%;
+  }
+
+  .formulario,
+  .info-convocatoria,
+  .estado-aplicacion,
+  .opciones-cv {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  #ia-cv {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .btn-opcion {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .cv-editable {
+    height: 300px;
+  }
+}
+
+/* ===== RESPONSIVE 576px ===== */
+@media (max-width: 576px) {
+  .header h1 {
+    font-size: 1rem;
+  }
+
+  .header .logo {
+    width: 70px;
+  }
+
+  .info-convocatoria,
+  .formulario,
+  .estado-aplicacion,
+  .opciones-cv,
+  #ia-cv {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 16px;
+  }
+
+  .botones-opciones {
+    flex-direction: column;
+  }
+
+  .btn-opcion {
+    width: 100%;
+  }
+
+  .ia-loading-content,
+  .upload-loading-content {
+    width: 200px;
+    height: 180px;
+    padding: 1.5rem 2rem;
+  }
+
+  .confirm-content {
+    padding: 1.2rem 1.8rem;
+  }
+
+  .confirm-buttons {
+    flex-direction: column;
+  }
+
+  .btn-confirm {
+    width: 100%;
+  }
+
+  #btn-arriba {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}

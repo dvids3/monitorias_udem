@@ -1,0 +1,666 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Rubik", sans-serif;
+}
+
+body {
+  background-color: #f7f7f7;
+  color: #333;
+  overflow-x: hidden;
+  width: 85%;
+  margin: 2rem auto;  
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(90deg, #C8102E, #ffffff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.main.sos{
+  padding: 30px;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.logo {
+  width: 130px;
+  height: auto;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+/* ===== TARJETAS DE RESUMEN (Glassmorphism Blanco Elegante) ===== */
+.resumen {
+  display: flex;
+  justify-content: space-around;
+  margin: 2rem auto;
+  width: 90%;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  min-width: 220px;
+  text-align: center;
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 16px;
+
+  /* --- Glassmorphism blanco --- */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.15),
+    inset 1px 1px 6px rgba(255, 255, 255, 0.25);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 6px 25px rgba(0, 0, 0, 0.2),
+    inset 1px 1px 8px rgba(255, 255, 255, 0.3);
+}
+
+/* Títulos */
+.card h3 {
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* Números o texto principal */
+.card p {
+  font-size: 1.6rem;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Variantes de tarjeta con leve fondo blanco translúcido */
+.card.total {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.card.informes {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.card.alertas {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== NOTIFICACIONES ===== */
+.notificaciones {
+  width: 90%;
+  margin: 2rem auto;
+}
+
+.notificaciones h2 {
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+/* ===== GRID DE ALERTAS ===== */
+.alertas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* ===== TARJETAS DE ALERTA (Glassmorphism Blanco) ===== */
+.alerta {
+  background: rgba(255, 255, 255, 0.15); /* Fondo translúcido */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 1.2rem;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.1),
+    inset 1px 1px 6px rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover con efecto flotante */
+.alerta:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 6px 25px rgba(0, 0, 0, 0.2),
+    inset 1px 1px 8px rgba(255, 255, 255, 0.3);
+}
+
+/* ===== TIPOS DE ALERTA ===== */
+.alerta.critico {
+  border-left: 6px solid #C8102E;
+}
+
+.alerta.advertencia {
+  border-left: 6px solid #e6a700;
+}
+
+.alerta.info {
+  border-left: 6px solid #009639;
+}
+
+/* ===== TEXTO ===== */
+.alerta h4 {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.alerta p {
+  color: #f8f8f8;
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+
+/* ===== DASHBOARD ===== */
+.dashboard {
+  width: 90%;
+  margin: 2rem auto;
+}
+
+.dashboard h2 {
+  margin-bottom: 1rem;
+  color: #009639;
+}
+
+.indicadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.indicador {
+  flex: 1;
+  min-width: 240px;
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.barra {
+  background: #eee;
+  border-radius: 8px;
+  height: 20px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background: #009639;
+  color: white;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 20px;
+  border-radius: 8px;
+  transition: width 1s ease;
+}
+
+.barra.gold span {
+  background: #e6a700;
+}
+
+.estado.verde {
+  color: #009639;
+  font-weight: bold;
+}
+
+/* ===== TABLA (Glassmorphism Blanco) ===== */
+.tabla {
+  width: 100%;
+  margin: 2rem -2.4rem;
+}
+
+.tabla h2 {
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+/* Contenedor general */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.15); /* translúcido */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.15),
+    inset 1px 1px 8px rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+th,
+td {
+  padding: 0.9rem 1rem;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* Encabezado */
+thead {
+  background: rgba(200, 16, 46, 0.95);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Filas alternadas */
+tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Hover con brillo */
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transition: background 0.3s ease;
+}
+
+/* ===== BADGES ===== */
+.badge {
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  backdrop-filter: blur(10px);
+}
+
+/* Estados */
+.badge.critico {
+  background: rgba(200, 16, 46, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.badge.ok {
+  background: rgba(0, 150, 57, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===== BOTONES ===== */
+/* ===== BOTONES (Glassmorphism Blanco Elegante) ===== */
+.btn {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: rgba(200, 16, 46, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Botón “Ver” */
+.btn.ver {
+  background: rgba(200, 16, 46, 0.85);
+  box-shadow: 0 0 20px rgba(200, 16, 46, 0.4);
+}
+
+.btn.ver:hover {
+  background: rgba(200, 16, 46, 0.95);
+  transform: translateY(-2px);
+}
+
+/* Botón “Aceptar” */
+.btn.aceptar {
+  background: rgba(200, 16, 46, 0.85);
+  margin-top: 1rem;
+  box-shadow: 0 0 20px rgba(200, 16, 46, 0.35);
+}
+
+.btn.aceptar:hover {
+  background: rgba(200, 16, 46, 0.95);
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(200, 16, 46, 0.5);
+}
+
+
+/* ===== PANEL PERFIL ===== */
+.panel {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 340px;
+  height: 100%;
+  background: white;
+  box-shadow: -3px 0 10px rgba(0,0,0,0.2);
+  transition: right 0.4s ease;
+  z-index: 999;
+  overflow-y: auto;
+}
+
+.panel.activo {
+  right: 0;
+}
+
+.panel-contenido {
+  padding: 2rem;
+}
+
+.cerrar {
+  font-size: 1.5rem;
+  color: #C8102E;
+  cursor: pointer;
+  float: right;
+}
+
+.perfil-header {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid #009639;
+  margin-bottom: 0.8rem;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none; /* oculto por defecto */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-contenido {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  width: 90%;
+  max-width: 480px;
+  text-align: center;
+  position: relative;
+  animation: slideIn 0.4s ease;
+  border-top: 6px solid #e30613;
+}
+
+.modal-contenido h2 {
+  margin-bottom: 1rem;
+  color: #1d3557;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+
+.modal-contenido p {
+  color: #444;
+  margin-bottom: 0.5rem;
+}
+
+.modal-contenido textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  resize: none;
+  font-size: 1rem;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.modal-contenido textarea:focus {
+  outline: none;
+  border-color: #e30613;
+  box-shadow: 0 0 5px rgba(227, 6, 19, 0.4);
+}
+
+.modal-contenido button {
+  margin-top: 1rem;
+  background: linear-gradient(90deg, #e30613, #f76b1c);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.modal-contenido button:hover {
+  background: linear-gradient(90deg, #f76b1c, #e30613);
+  transform: scale(1.05);
+}
+
+.cerrar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cerrar:hover {
+  color: #e30613;
+  transform: scale(1.1);
+}
+
+/* ===== PANEL PERFIL (👀 Ver) ===== */
+.panel {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 350px;
+  height: 100vh;
+  background: #ffffff;
+  box-shadow: -3px 0 15px rgba(0, 0, 0, 0.2);
+  transition: right 0.3s ease;
+  z-index: 2000;
+  display: none;
+  overflow-y: auto;
+}
+
+.panel.activo {
+  right: 0;
+}
+
+.panel-contenido {
+  padding: 1.8rem;
+  position: relative;
+}
+
+.perfil-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.perfil-header img.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid #e30613;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+}
+
+#nombre-estudiante {
+  color: #1d3557;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+#detalle-perfil-body p {
+  background: #f9f9f9;
+  margin: 0.5rem 0;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.panel .cerrar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.6rem;
+  color: #888;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.panel .cerrar:hover {
+  color: #e30613;
+  transform: scale(1.1);
+}
+
+#btn-arriba {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #C8102E;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+#btn-arriba:hover {
+  background: #555;
+}
+
+#btn-arriba.mostrar {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* Animaciones */
+@keyframes fadeIn {
+  from { background: rgba(0, 0, 0, 0); }
+  to { background: rgba(0, 0, 0, 0.5); }
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card, .alerta, .indicador, .tabla, .panel {
+  animation: aparecer 0.6s ease forwards;
+}
+
+.volver-container {
+  margin: 1.5rem 0;
+  text-align: right;
+}
+
+.btn-volver {
+  display: inline-block;
+  background: linear-gradient(90deg, #C8102E, #E63946);
+  color: white;
+  padding: 0.7rem 1.4rem;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.btn-volver:hover {
+  background: linear-gradient(90deg, #E63946, #C8102E);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+}
+
+@media (max-width: 991px) {
+  /* Reducir ancho de las tarjetas superiores */
+  .resumen {
+    width: 100%;
+    gap: 0.5rem;
+    flex-direction: column;
+  }
+
+  .card {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  /* Alertas más compactas */
+  .alertas-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .alerta {
+    padding: 0.8rem;
+  }
+
+  /* Tabla más legible */
+  .tabla {
+    margin: 1rem 0;
+    width: 100%;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+
+  th, td {
+    padding: 0.5rem 0.4rem;
+  }
+
+  /* Botones más pequeños pero visibles */
+  td .btn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+    border-radius: 8px;
+  }
+
+  /* Reducir logo del footer */
+  .logo {
+    max-width: 200px;
+    margin: 1rem auto;
+  }
+}

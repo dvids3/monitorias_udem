@@ -1,0 +1,17 @@
+/vendor/
+.env
+.env.*
+!.env.example
+*.log
+
+# User-uploaded files must stay outside the repository.
+/uploads/*
+!/uploads/.htaccess
+!/uploads/postulaciones/
+/uploads/postulaciones/*
+!/uploads/postulaciones/.htaccess
+
+# Uploaded reports can contain personal or academic information.
+/informes/*
+!/informes/.htaccess
+/videos/videofondo.mp4

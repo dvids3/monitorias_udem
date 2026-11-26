@@ -1,0 +1,737 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Rubik", sans-serif;
+}
+
+body {
+  background-color: #f7f7f7;
+  color: #333;
+  overflow-x: hidden;
+  width: 85%;
+  margin: 2rem auto;  
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(90deg, #C8102E, #ffffff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.logo-udem {
+  width: 130px;
+  height: auto;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.logo-udem:hover {
+  transform: scale(1.08);
+}
+
+/* ===== MAIN LAYOUT ===== */
+main {
+  width: 90%;
+  margin: 2rem auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  animation: aparecer 0.6s ease forwards;
+  max-width: 1100px;
+}
+
+/* ===== FORMULARIO ===== */
+.formulario-convocatoria {
+  width: 85%;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+
+  /* Glassmorphism avanzado */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  /* Sombras para profundidad */
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.1),
+    0 4px 16px rgba(0,0,0,0.08);
+
+  /* Destacar lateral */
+  border-left: 6px solid #C8102E;
+
+  /* Animación y transición */
+  animation: fadeIn 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.formulario-convocatoria:hover {
+  transform: translateY(-6px);
+  box-shadow: 
+    0 12px 28px rgba(0, 0, 0, 0.20),
+    inset 0 0 0 1px rgba(255,255,255,0.15),
+    0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.formulario-convocatoria h2 {
+  color: #C8102E;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+label {
+  display: block;
+  margin-top: 0.8rem;
+  font-weight: 600;
+  color: #222;
+}
+
+input[type="text"],
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 0.65rem;
+  margin-top: 0.4rem;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 15px;
+  background: rgba(255,255,255,0.15);
+  color: #111;
+  font-size: 1rem;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #009639;
+  outline: none;
+  box-shadow: 0 0 12px rgba(0,150,57,0.25);
+  background: rgba(255,255,255,0.25);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ===== LISTA DE CONVOCATORIAS ===== */
+.lista-convocatorias {
+  width: 85%;
+  max-width: 900px;
+  margin: 0.5rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+
+  /* Glassmorphism avanzado */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  /* Destacar lateral */
+  border-left: 6px solid #C8102E;
+
+  /* Sombras */
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.1),
+    0 4px 16px rgba(0,0,0,0.08);
+
+  animation: fadeIn 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.lista-convocatorias:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 12px 28px rgba(0, 0, 0, 0.20),
+    inset 0 0 0 1px rgba(255,255,255,0.15),
+    0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.lista-convocatorias h2 {
+  color: #C8102E;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.12);
+}
+
+.lista-convocatorias ul {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.lista-convocatorias li {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-left: 6px solid #C8102E;
+  box-shadow: 
+    0 4px 12px rgba(0,0,0,0.08),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.lista-convocatorias li:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 8px 24px rgba(0,0,0,0.12),
+    inset 0 0 0 1px rgba(255,255,255,0.12);
+  border-color: rgba(0,0,0,0.08);
+  background: rgba(255, 255, 255, 0.20);
+}
+
+.lista-convocatorias h3 {
+  color: #C8102E;
+  font-size: 1.05rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.lista-convocatorias p {
+  color: #000000;
+  font-size: 0.95rem;
+}
+
+.lista-convocatorias li .btn-editar,
+.lista-convocatorias li .btn-eliminar {
+  display: inline-block;
+  margin-top: 0.6rem;
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-publicar {
+  background: #C8102E;
+  color: #fff;
+}
+
+.btn-publicar:hover {
+  background: #a10e26;
+  transform: translateY(-2px);
+}
+
+.btn-editar {
+  background: #009639;
+  color: white;
+  margin-right: 0.5rem;
+}
+
+.btn-editar:hover {
+  background: #007e31;
+  transform: translateY(-2px);
+}
+
+.btn-eliminar {
+  background: #C8102E;
+  color: white;
+}
+
+.btn-eliminar:hover {
+  background: #9b0d26;
+  transform: translateY(-2px);
+}
+
+.lista-convocatorias li > button:first-of-type {
+  background: #009639;
+  color: white;
+}
+
+.lista-convocatorias li > button:last-of-type {
+  background: #C8102E;
+  color: white;
+}
+
+
+/* ===== UTILIDADES ===== */
+.small {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+
+main {
+  padding: 2rem;
+}
+
+button {
+  background: linear-gradient(90deg, #e30613, #e30613);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #e30613, #e30613);
+}
+
+.lista-convocatorias li {
+  list-style: none;
+  background: #f9f9f976;
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.lista-convocatorias h3 {
+  margin: 0;
+  color: #e30613;
+}
+
+.acciones {
+  margin-top: 0.5rem;
+}
+
+/* ===== ANIMACIONES (coincidentes) ===== */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#btn-arriba {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #C8102E;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+#btn-arriba:hover {
+  background: #fffbfb;
+}
+
+#btn-arriba.mostrar {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ===== ASISTENTE DE VOZ (IA) — Minimalista y dinámico ===== */
+.asistente-voz {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(200, 16, 46, 0.08);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  margin: 0.5rem auto;
+  max-width: 900px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.asistente-voz:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.asistente-voz h3 {
+  color: #C8102E;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.asistente-voz p {
+  color: #9c9c9c;
+  font-size: 0.9rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.4;
+}
+
+/* === BOTÓN DE MICRÓFONO === */
+#btn-asistente {
+  background: var(--rojo, #C8102E);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.6rem 1.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+#btn-asistente:hover {
+  background: var(--rojo-dark, #a10e26);
+  transform: translateY(-2px);
+}
+
+#btn-asistente:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* === Efecto de pulso cuando escucha === */
+#btn-asistente.escuchando::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  background: rgba(200, 16, 46, 0.2);
+  animation: pulso 1.3s ease-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulso {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* === Estado de voz === */
+#voz-estado {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  color: #626262;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+#voz-estado.ok { color: var(--verde, #009639); }
+#voz-estado.error { color: var(--rojo, #C8102E); }
+#voz-estado.escuchando { color: #C8102E; font-weight: 600; }
+
+/* ===== FONDO DE PUNTOS INTERACTIVO ===== */
+.asistente-voz {
+  position: relative;
+  overflow: hidden;
+}
+
+#bg-puntos {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.asistente-voz *:not(canvas) {
+  position: relative;
+  z-index: 1; /* contenido sobre el canvas */
+}
+
+
+/* ===== RESPONSIVE 991px (Tablets y pantallas medianas) ===== */
+@media (max-width: 991px) {
+  /* Body ajustado */
+  body {
+    width: 90%;
+    margin: 1.5rem auto;
+  }
+
+  /* Header optimizado */
+  header {
+    padding: 1rem 1.5rem;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .logo-udem {
+    width: 110px;
+  }
+
+  /* Main container */
+  main {
+    width: 95%;
+    padding: 1.5rem;
+    gap: 1.2rem;
+  }
+
+  /* Formulario responsive */
+  .formulario-convocatoria {
+    width: 92%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .formulario-convocatoria h2 {
+    font-size: 1.5rem;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  textarea {
+    padding: 0.6rem;
+    font-size: 0.95rem;
+    border-radius: 12px;
+  }
+
+  textarea {
+    min-height: 100px;
+  }
+
+  /* Lista de convocatorias */
+  .lista-convocatorias {
+    width: 92%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .lista-convocatorias h2 {
+    font-size: 1.5rem;
+  }
+
+  .lista-convocatorias ul {
+    gap: 0.8rem;
+  }
+
+  .lista-convocatorias li {
+    padding: 0.9rem;
+    border-radius: 12px;
+  }
+
+  .lista-convocatorias h3 {
+    font-size: 1rem;
+  }
+
+  .lista-convocatorias p {
+    font-size: 0.9rem;
+  }
+
+  /* Botones ajustados */
+  button {
+    padding: 0.55rem 1.2rem;
+    font-size: 0.95rem;
+    border-radius: 16px;
+  }
+
+  .lista-convocatorias li .btn-editar,
+  .lista-convocatorias li .btn-eliminar {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  /* Asistente de voz responsive */
+  .asistente-voz {
+    padding: 1rem 1.2rem;
+    max-width: 92%;
+  }
+
+  .asistente-voz h3 {
+    font-size: 1rem;
+  }
+
+  .asistente-voz p {
+    font-size: 0.85rem;
+  }
+
+  #btn-asistente {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  #voz-estado {
+    font-size: 0.85rem;
+  }
+
+  /* Botón scroll arriba */
+  #btn-arriba {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* ===== RESPONSIVE 768px (Mobile) ===== */
+@media (max-width: 768px) {
+  body {
+    width: 95%;
+    margin: 1rem auto;
+  }
+
+  /* Header mobile */
+  header {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+    text-align: center;
+  }
+
+  .logo-udem {
+    width: 100px;
+  }
+
+  /* Main mobile */
+  main {
+    width: 100%;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  /* Formulario mobile */
+  .formulario-convocatoria {
+    width: 100%;
+    padding: 1.2rem;
+    border-radius: 18px;
+    margin: 1rem auto;
+  }
+
+  .formulario-convocatoria h2 {
+    font-size: 1.3rem;
+  }
+
+  label {
+    font-size: 0.95rem;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  textarea {
+    padding: 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  /* Lista mobile */
+  .lista-convocatorias {
+    width: 100%;
+    padding: 1.2rem;
+    border-radius: 18px;
+    margin: 1rem auto;
+  }
+
+  .lista-convocatorias h2 {
+    font-size: 1.3rem;
+  }
+
+  .lista-convocatorias li {
+    padding: 0.8rem;
+    border-left: 4px solid #C8102E;
+  }
+
+  .lista-convocatorias h3 {
+    font-size: 0.95rem;
+  }
+
+  .lista-convocatorias p {
+    font-size: 0.85rem;
+  }
+
+  /* Botones móviles */
+  button {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .lista-convocatorias li .btn-editar,
+  .lista-convocatorias li .btn-eliminar {
+    width: 48%;
+    margin-right: 0;
+    margin-top: 0.5rem;
+  }
+
+  .lista-convocatorias li .btn-editar {
+    margin-right: 4%;
+  }
+
+  /* Asistente voz mobile */
+  .asistente-voz {
+    padding: 1rem;
+    max-width: 100%;
+  }
+
+  .asistente-voz h3 {
+    font-size: 0.95rem;
+  }
+
+  .asistente-voz p {
+    font-size: 0.8rem;
+  }
+
+  #btn-asistente {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  #voz-estado {
+    font-size: 0.8rem;
+  }
+
+  /* Botón scroll mobile */
+  #btn-arriba {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+/* ===== RESPONSIVE 480px (Mobile pequeño) ===== */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.1rem;
+  }
+
+  .logo-udem {
+    width: 90px;
+  }
+
+  .formulario-convocatoria,
+  .lista-convocatorias,
+  .asistente-voz {
+    padding: 1rem;
+  }
+
+  .lista-convocatorias li .btn-editar,
+  .lista-convocatorias li .btn-eliminar {
+    width: 100%;
+    margin-right: 0;
+  }
+}

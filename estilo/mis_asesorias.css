@@ -1,0 +1,408 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Rubik", sans-serif;
+}
+
+body {
+  background-color: #f7f7f7;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(90deg, #C8102E, #ffffff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.logo {
+  width: 120px;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.contenedor-asesorias {
+  width: 100%;
+  max-width: 95%;
+  margin: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.8rem;
+  animation: fadeIn 0.6s ease-in;
+}
+
+/* ===== CONTENEDOR ===== */
+.contenedor-asesorias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== TARJETAS ===== */
+.card-asesoria {
+  position: relative;
+  width: 280px;
+  height: 200px;
+  border-radius: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 8px 32px rgba(0,0,0,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 4px 16px rgba(0,0,0,0.08);
+  border-left: 6px solid #C8102E;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+/* ===== FONDO IMAGEN ===== */
+.card-asesoria.estilo1 {
+  background: url("../imagenes/tarjeta1.jpg") center/cover no-repeat;
+}
+.card-asesoria.estilo2 {
+  background: url("../imagenes/tarjeta2.jpg") center/cover no-repeat;
+}
+.card-asesoria.estilo3 {
+  background: url("../imagenes/tarjeta3.jpg") center/cover no-repeat;
+}
+.card-asesoria.estilo4 {
+  background: url("../imagenes/tarjeta4.jpg") center/cover no-repeat;
+}
+.card-asesoria.estilo5 {
+  background: url("../imagenes/tarjeta5.jpg") center/cover no-repeat;
+}
+
+/* ===== CAPA OSCURA (overlay para legibilidad) ===== */
+.card-asesoria::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  transition: background 0.3s ease;
+  z-index: 1;
+  border-radius: 25px;
+}
+
+.card-asesoria:hover::before {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ===== CONTENIDO ENCIMA ===== */
+.card-asesoria h2,
+.card-asesoria p,
+.card-asesoria .btn-entrar {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== TEXTO ===== */
+.card-asesoria h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.card-asesoria p {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  color: #eee;
+}
+
+/* ===== BOTÓN ENTRAR ===== */
+.card-asesoria .btn-entrar {
+  display: inline-block;
+  background: linear-gradient(90deg, #C8102E, #E63946);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.card-asesoria .btn-entrar:hover {
+  background: linear-gradient(90deg, #E63946, #C8102E);
+  transform: scale(1.05);
+}
+
+/* ===== EFECTO HOVER GENERAL ===== */
+.card-asesoria:hover {
+  transform: translateY(-6px);
+  box-shadow: 
+    0 12px 36px rgba(0,0,0,0.25),
+    inset 0 0 0 1px rgba(255,255,255,0.12),
+    0 6px 20px rgba(0,0,0,0.15);
+}
+
+
+/* ===== MENSAJE SIN ASESORÍAS ===== */
+.contenedor-asesorias p {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  background: #ffffffb8;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#btn-arriba {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #C8102E;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 9999;
+}
+
+#btn-arriba:hover {
+  background: #C8102E;
+}
+
+#btn-arriba.mostrar {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+
+/* ===== RESPONSIVE 991px (Tablets y pantallas medianas) ===== */
+@media (max-width: 991px) {
+  /* Header optimizado */
+  header {
+    padding: 1rem 1.5rem;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .logo {
+    width: 100px;
+  }
+
+  /* Contenedor de asesorías */
+  .contenedor-asesorias {
+    max-width: 90% !important;
+    padding: 1.5rem !important;
+    gap: 1.3rem !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    margin: 20px auto !important;
+    display: grid !important;
+  }
+
+  /* Tarjetas ajustadas */
+  .card-asesoria {
+    width: 100% !important;
+    height: 180px;
+    border-radius: 20px;
+    border-left: 5px solid #C8102E;
+  }
+
+  .card-asesoria::before {
+    border-radius: 20px;
+  }
+
+  /* Texto optimizado */
+  .card-asesoria h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-asesoria p {
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+  }
+
+  /* Botón entrar */
+  .card-asesoria .btn-entrar {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 20px;
+  }
+
+  /* Mensaje sin asesorías */
+  .contenedor-asesorias > p {
+    font-size: 1rem;
+    padding: 1.2rem;
+    grid-column: 1 / -1;
+  }
+
+  /* Botón scroll arriba */
+  #btn-arriba {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* ===== RESPONSIVE 768px (Mobile) ===== */
+@media (max-width: 768px) {
+  /* Header mobile */
+  header {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.2rem 1rem;
+    gap: 0.5rem;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+  }
+
+  .logo {
+    width: 90px;
+  }
+
+  /* Contenedor mobile - FORZAR COLUMNA ÚNICA */
+  .contenedor-asesorias {
+    padding: 1rem !important;
+    gap: 1rem !important;
+    grid-template-columns: 1fr !important;
+    max-width: 100% !important;
+    margin: 15px auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+
+  /* Tarjetas mobile - ANCHO CONTROLADO */
+  .card-asesoria {
+    width: 85% !important;
+    max-width: 340px !important;
+    min-width: auto !important;
+    height: 140px !important;
+    border-radius: 18px;
+    border-left: 4px solid #C8102E;
+    margin: 0 !important;
+  }
+
+  .card-asesoria::before {
+    border-radius: 18px;
+  }
+
+  /* Texto mobile */
+  .card-asesoria h2 {
+    font-size: 1rem !important;
+    padding: 0 0.5rem;
+  }
+
+  .card-asesoria p {
+    font-size: 0.75rem !important;
+    padding: 0 0.5rem;
+  }
+
+  /* Botón mobile */
+  .card-asesoria .btn-entrar {
+    padding: 0.4rem 0.85rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Mensaje sin asesorías mobile */
+  .contenedor-asesorias > p {
+    font-size: 0.95rem;
+    padding: 1rem;
+    width: 85% !important;
+  }
+
+  /* Botón scroll mobile */
+  #btn-arriba {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+/* ===== RESPONSIVE 480px (Mobile pequeño) ===== */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.1rem;
+  }
+
+  .logo {
+    width: 80px;
+  }
+
+  .contenedor-asesorias {
+    padding: 0.8rem !important;
+  }
+
+  /* Tarjetas más compactas */
+  .card-asesoria {
+    width: 90% !important;
+    max-width: 310px !important;
+    height: 130px !important;
+  }
+
+  .card-asesoria h2 {
+    font-size: 0.95rem !important;
+  }
+
+  .card-asesoria p {
+    font-size: 0.7rem !important;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-asesoria .btn-entrar {
+    padding: 0.35rem 0.75rem !important;
+    font-size: 0.7rem !important;
+  }
+}
+
+/* ===== RESPONSIVE 360px (Mobile muy pequeño) ===== */
+@media (max-width: 360px) {
+  .card-asesoria {
+    width: 95% !important;
+    max-width: 100% !important;
+    height: 120px !important;
+  }
+}

@@ -1,0 +1,79 @@
+/* ===== HEADER STICKY UNIVERSAL (Glassmorphism Blanco con borde inferior redondo) ===== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  animation: fadeSlide 0.5s ease forwards;
+
+  /* Glassmorphism */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.15),
+    inset 1px 1px 4px rgba(255, 255, 255, 0.2);
+
+  /* Bordes redondeados solo abajo */
+  border-radius: 0 0 20px 20px;
+}
+
+/* Cuando haces scroll */
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.25),
+    inset 1px 1px 6px rgba(255, 255, 255, 0.25);
+  color: #fff;
+  transform: translateY(0);
+}
+
+/* Espacio para que el contenido no quede debajo del header */
+
+
+/* Animación de aparición */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE HEADER 991px ===== */
+@media (max-width: 991px) {
+  .header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .header h1 {
+    order: 1;
+    font-size: 1.4rem;
+    text-align: left;
+    margin: 0;
+  }
+
+  .header .logo {
+    order: 2;
+    width: 90px;
+    margin: 0;
+  }
+
+  body {
+    padding-top: 100px;
+  }
+}

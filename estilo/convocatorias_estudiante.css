@@ -1,0 +1,507 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Rubik", sans-serif;
+}
+
+body {
+  background-color: #f7f7f7;
+  color: #333;
+  overflow-x: hidden;
+}
+
+
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(90deg, #C8102E, #ffffff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.logo-udem {
+  width: 130px;
+  height: auto;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.logo-udem:hover {
+  transform: scale(1.1);
+}
+
+/* ===== LISTA DE CONVOCATORIAS ===== */
+main {
+  width: 90%;
+  margin: 2rem auto;
+  animation: aparecer 0.6s ease forwards;
+}
+
+/* ===== LISTA DE CONVOCATORIAS ===== */
+.lista-convocatorias {
+  width: 85%;
+  max-width: 900px;
+  margin: -1rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+
+  /* Glassmorphism */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  /* Sombras para profundidad */
+  box-shadow: 
+    0 8px 32px rgba(0,0,0,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 4px 16px rgba(0,0,0,0.08);
+
+  animation: fadeIn 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.lista-convocatorias h2 {
+  color: #C8102E;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.lista-convocatorias ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.lista-convocatorias li {
+  background: rgba(255, 255, 255, 0.56);
+  border-left: 6px solid #C8102E;
+  border-radius: 20px;
+  padding: 1rem 1.5rem;
+
+  box-shadow: 
+    0 4px 16px rgba(0,0,0,0.08),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.lista-convocatorias li:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 8px 28px rgba(0,0,0,0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.20);
+}
+
+.lista-convocatorias h3 {
+  color: #C8102E;
+  margin-bottom: 0.3rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.lista-convocatorias p {
+  margin: 0.3rem 0;
+  color: black;
+}
+
+.lista-convocatorias p strong {
+  color: #C8102E;
+}
+
+/* ===== BOTONES ===== */
+button {
+  margin-top: 0.8rem;
+  background: rgba(200,16,46,0.85);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  backdrop-filter: blur(6px);
+}
+
+button:hover {
+  background: rgba(161,14,38,0.85);
+  transform: translateY(-2px);
+}
+
+/* ===== BOTÓN SUBIR ===== */
+#btn-arriba {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: rgba(200,16,46,0.85);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 9999;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+#btn-arriba:hover {
+  background: rgba(161,14,38,0.85);
+}
+
+#btn-arriba.mostrar {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE 991px ===== */
+@media (max-width: 991px) {
+  body {
+    padding-top: 100px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+  }
+
+  .header h1 {
+    order: 1; /* Nombre a la izquierda */
+    font-size: 1.4rem;
+    text-align: left;
+    margin: 0;
+  }
+
+  .header .logo {
+    order: 2; /* Logo a la derecha */
+    width: 90px;
+    margin: 0;
+  }
+
+  /* Contenedor general */
+  .contenedor {
+    width: 95%;
+    margin: 0 auto;
+  }
+
+  /* Info convocatoria */
+  .info-convocatoria {
+    width: 90%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .info-convocatoria h2 {
+    font-size: 1.3rem;
+  }
+
+  .info-convocatoria p {
+    font-size: 0.95rem;
+  }
+
+  /* Formulario */
+  .formulario {
+    width: 75%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .formulario h3 {
+    font-size: 1.2rem;
+  }
+
+  form {
+    gap: 0.8rem;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="file"] {
+    padding: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  button[type="submit"] {
+    padding: 0.7rem;
+    font-size: 0.95rem;
+  }
+
+  /* Estado aplicación */
+  .estado-aplicacion {
+    width: 90%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .estado-aplicacion h3 {
+    font-size: 1.2rem;
+  }
+
+  .estado-card {
+    padding: 0.9rem;
+    border-radius: 16px;
+  }
+
+  .estado-card p {
+    font-size: 0.95rem;
+  }
+
+  /* Opciones CV */
+  .opciones-cv {
+    width: 90%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .opciones-cv h2 {
+    font-size: 1.3rem;
+  }
+
+  .botones-opciones {
+    gap: 1rem;
+  }
+
+  .btn-opcion {
+    padding: 0.9rem 1.8rem;
+    font-size: 0.95rem;
+  }
+
+  /* Formulario IA */
+  .form-ia {
+    width: 85%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  #ia-cv {
+    width: 75%;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  #ia-cv h2 {
+    font-size: 1.4rem;
+  }
+
+  #ia-cv label {
+    font-size: 0.95rem;
+  }
+
+  #ia-cv input,
+  #ia-cv textarea {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  #ia-cv .btn-ia {
+    padding: 0.8rem 1.6rem;
+    font-size: 0.95rem;
+  }
+
+  /* CV generado */
+  .cv-generado pre {
+    font-size: 0.9rem;
+    padding: 0.9rem;
+    max-height: 350px;
+  }
+
+  .cv-editable {
+    height: 350px;
+    font-size: 0.9rem;
+    padding: 0.9rem;
+  }
+
+  /* Loading overlays */
+  .ia-loading-content,
+  .upload-loading-content {
+    padding: 2rem 2.5rem;
+    width: 240px;
+    height: 220px;
+  }
+
+  .ia-loading-content p,
+  .upload-loading-content p {
+    font-size: 1.1rem;
+  }
+
+  /* Modal confirmación */
+  .confirm-content {
+    padding: 1.5rem 2.5rem;
+    border-radius: 18px;
+  }
+
+  .confirm-content h3 {
+    font-size: 1.3rem;
+  }
+
+  .confirm-content p {
+    font-size: 0.95rem;
+  }
+
+  .btn-confirm {
+    padding: 0.6rem 1.3rem;
+    font-size: 0.95rem;
+  }
+
+  /* Toast */
+  .toast {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  /* Botón arriba */
+  #btn-arriba {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* ===== RESPONSIVE 768px ===== */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+  }
+
+  .header h1 {
+    order: 1;
+    font-size: 1.2rem;
+    text-align: left;
+  }
+
+  .header .logo {
+    order: 2;
+    width: 80px;
+  }
+
+  .contenedor {
+    width: 95%;
+  }
+
+  .formulario,
+  .info-convocatoria,
+  .estado-aplicacion,
+  .opciones-cv {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  #ia-cv {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .btn-opcion {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .cv-editable {
+    height: 300px;
+  }
+}
+
+/* ===== RESPONSIVE 576px ===== */
+@media (max-width: 576px) {
+  .header {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .header h1 {
+    order: 1;
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .header .logo {
+    order: 2;
+    width: 70px;
+  }
+
+  .info-convocatoria,
+  .formulario,
+  .estado-aplicacion,
+  .opciones-cv,
+  #ia-cv {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 16px;
+  }
+
+  .botones-opciones {
+    flex-direction: column;
+  }
+
+  .btn-opcion {
+    width: 100%;
+  }
+
+  .ia-loading-content,
+  .upload-loading-content {
+    width: 200px;
+    height: 180px;
+    padding: 1.5rem 2rem;
+  }
+
+  .confirm-content {
+    padding: 1.2rem 1.8rem;
+  }
+
+  .confirm-buttons {
+    flex-direction: column;
+  }
+
+  .btn-confirm {
+    width: 100%;
+  }
+
+  #btn-arriba {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}

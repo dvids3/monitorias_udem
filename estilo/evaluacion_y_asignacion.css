@@ -1,0 +1,484 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Rubik", sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #fafafa 0%, #f2f2f2 100%);
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER AMPLIADO ===== */
+.header {
+  background: linear-gradient(90deg, #C8102E, #ffffff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.logo {
+  width: 130px;
+  height: auto;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.contenedor {
+  width: 90%;
+  max-width: 1200px;
+  margin: 3rem auto;
+  animation: aparecer 0.6s ease forwards;
+}
+
+/* ===== SECCIÓN DE TÍTULO ===== */
+.lista-postulaciones h2 {
+  color: #ffffff;
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.lista-postulaciones h2::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  background: #C8102E;
+  margin: 0.8rem auto;
+  border-radius: 10px;
+}
+
+/* ===== TARJETAS DE POSTULACIONES ===== */
+.postulacion-card {
+  position: relative;
+  width: 85%;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 25px;
+
+  /* Glassmorphism avanzado */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  /* Destacar lateral */
+  border-left: 6px solid #C8102E;
+
+  /* Sombras para profundidad */
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 4px 16px rgba(0,0,0,0.08);
+
+  animation: fadeIn 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.postulacion-card::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle at center, rgba(200,16,46,0.15), transparent 60%);
+  transform: rotate(25deg);
+  border-radius: 50%;
+}
+
+.postulacion-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 12px 36px rgba(0,0,0,0.20),
+    inset 0 0 0 1px rgba(255,255,255,0.12),
+    0 6px 20px rgba(0,0,0,0.12);
+}
+
+.postulacion-card p {
+  margin: 0.6rem 0;
+  font-size: 1rem;
+  color: #111;
+}
+
+.postulacion-card strong {
+  color: #C8102E;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.postulacion-card a {
+  color: #009639;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.postulacion-card a:hover {
+  text-decoration: underline;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.sub {
+  background-color: rgba(158, 158, 158, 0.629);
+  border: 1px solid #828282;
+  border-radius: 12px;
+  padding: 0.4rem 0.6rem;
+}
+
+/* ===== FORMULARIO DE ACTUALIZACIÓN ===== */
+form {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  background: #fafafa;
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+
+form label {
+  font-weight: 600;
+  color: #C8102E;
+}
+
+select {
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+select:focus {
+  outline: none;
+  border-color: #009639;
+  box-shadow: 0 0 6px rgba(0,150,57,0.15);
+}
+
+button {
+  background: linear-gradient rgba(158, 158, 158, 0.629);
+  color: rgb(32, 32, 32);
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #007e31, #009639);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+/* ===== ESTADOS (visual mejorado) ===== */
+.estado {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.estado.Pendiente {
+  background: #fff4e5;
+  color: #e69500;
+  border: 1px solid #f1d7b0;
+}
+
+.estado.Aprobado {
+  background: #e8f9ef;
+  color: #007f2d;
+  border: 1px solid #cfedd4;
+}
+
+.estado.Rechazado {
+  background: #ffeaea;
+  color: #b8001b;
+  border: 1px solid #f0c9c9;
+}
+
+
+
+/* ===== EFECTO DE ANIMACIÓN ===== */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#btn-arriba {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #C8102E;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+#btn-arriba:hover {
+  background: #555;
+}
+
+#btn-arriba.mostrar {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE 991px (Tablets y pantallas medianas) ===== */
+@media (max-width: 991px) {
+  /* Header optimizado */
+  .header {
+    padding: 1rem 1.5rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .logo {
+    width: 110px;
+  }
+
+  /* Contenedor principal */
+  .contenedor {
+    width: 95%;
+    margin: 2rem auto;
+  }
+
+  /* Título de sección */
+  .lista-postulaciones h2 {
+    font-size: 1.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .lista-postulaciones h2::after {
+    width: 100px;
+    height: 3px;
+  }
+
+  /* Tarjetas de postulaciones */
+  .postulacion-card {
+    width: 92%;
+    padding: 1.5rem;
+    margin: 1.5rem auto;
+    border-radius: 20px;
+  }
+
+  .postulacion-card::before {
+    width: 120px;
+    height: 120px;
+    top: -30px;
+    right: -30px;
+  }
+
+  .postulacion-card p {
+    font-size: 0.95rem;
+  }
+
+  /* Estados badge */
+  .estado {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  /* Formulario responsive */
+  form {
+    padding: 1rem;
+    gap: 0.7rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  form label {
+    font-size: 0.95rem;
+  }
+
+  select {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  /* Botones ajustados */
+  button {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  /* Sub-sección */
+  .sub {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  /* Botón scroll arriba */
+  #btn-arriba {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* ===== RESPONSIVE 768px (Mobile mejorado) ===== */
+@media (max-width: 768px) {
+  /* Header mobile */
+  .header {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+
+  .header h1 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .logo {
+    width: 100px;
+  }
+
+  /* Contenedor mobile */
+  .contenedor {
+    width: 95%;
+    margin: 1.5rem auto;
+  }
+
+  /* Título mobile */
+  .lista-postulaciones h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .lista-postulaciones h2::after {
+    width: 80px;
+  }
+
+  /* Tarjetas mobile */
+  .postulacion-card {
+    width: 100%;
+    padding: 1.2rem;
+    margin: 1.2rem auto;
+    border-radius: 18px;
+    border-left: 4px solid #C8102E;
+  }
+
+  .postulacion-card::before {
+    width: 100px;
+    height: 100px;
+    top: -20px;
+    right: -20px;
+  }
+
+  .postulacion-card p {
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+  }
+
+  /* Estados mobile */
+  .estado {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  /* Formulario mobile */
+  form {
+    padding: 0.8rem;
+    gap: 0.6rem;
+    flex-direction: column;
+  }
+
+  select {
+    width: 100%;
+    padding: 0.5rem;
+  }
+
+  button {
+    width: 100%;
+    padding: 0.6rem;
+  }
+
+  /* Sub mobile */
+  .sub {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  /* Botón scroll mobile */
+  #btn-arriba {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+/* ===== RESPONSIVE 480px (Mobile pequeño) ===== */
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.2rem;
+  }
+
+  .logo {
+    width: 90px;
+  }
+
+  .lista-postulaciones h2 {
+    font-size: 1.3rem;
+  }
+
+  .postulacion-card {
+    padding: 1rem;
+  }
+
+  .postulacion-card::before {
+    display: none; /* Ocultar decoración en móviles muy pequeños */
+  }
+}
